@@ -1,0 +1,52 @@
+name: Supabase Health & Keep-Alive Guard
+
+on:
+  schedule:
+    # Runs twice daily at 04:00 UTC and 16:00 UTC (09:30 AM & 09:30 PM IST)
+    - cron: '0 4,16 * * *'
+  workflow_dispatch:
+    # Allows manual 1-click execution anytime from GitHub Actions tab
+
+jobs:
+  keep-alive:
+    name: Ping Isha Supabase & Vercel Services
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Ping Weekend Darshan Keep-Alive Endpoint
+        run: |
+          echo "Pinging Weekend Darshan Keep-Alive..."
+          RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" "https://weekend-darshan.vercel.app/api/keep-alive")
+          echo "$RESPONSE"
+          if echo "$RESPONSE" | grep -q "HTTP_STATUS:200"; then
+            echo "✅ Weekend Darshan Keep-Alive succeeded (HTTP 200)"
+          else
+            echo "⚠️ Weekend Darshan returned non-200 status"
+          fi
+
+      - name: Ping Sannidhi Seva Keep-Alive Endpoint
+        run: |
+          echo "Pinging Sannidhi Seva Keep-Alive..."
+          RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" "https://sannidhi-seva.vercel.app/api/keep-alive")
+          echo "$RESPONSE"
+          if echo "$RESPONSE" | grep -q "HTTP_STATUS:200"; then
+            echo "✅ Sannidhi Seva Keep-Alive succeeded (HTTP 200)"
+          else
+            echo "⚠️ Sannidhi Seva returned non-200 status"
+          fi
+
+      - name: Direct Supabase Health Check
+        run: |
+          echo "Directly verifying Supabase REST API..."
+          SUPABASE_KEY="sb_publishable_lkPKnhvJ9xUjhK3Hz5KHEQ_m4NfI_y3"
+          RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            "https://ccyxiochynmdxqunsidv.supabase.co/rest/v1/darshan_slots?select=id&limit=1")
+          echo "$RESPONSE"
+          if echo "$RESPONSE" | grep -q "HTTP_STATUS:200"; then
+            echo "✅ Supabase project active! 7-day inactivity timer reset."
+          else
+            echo "⚠️ Supabase returned non-200 status"
+          fi
