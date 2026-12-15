@@ -1,7 +1,7 @@
 {
   "name": "Sannidhi Player",
   "short_name": "Sannidhi",
-  "description": "Dedicated Isha Sannidhi Pooja Audio Player with 10s preparation silence and fail-safe volume guards.",
+  "description": "Dedicated Isha Sannidhi Pooja Audio Player with 5-minute preparation silence and fail-safe volume guards.",
   "start_url": "./?mode=standalone",
   "display": "standalone",
   "background_color": "#101012",
