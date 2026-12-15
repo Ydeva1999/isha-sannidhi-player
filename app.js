@@ -156,7 +156,9 @@ function init() {
 
   // Service Worker for offline PWA
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update())
+      .catch(() => {});
   }
 }
 
@@ -704,11 +706,15 @@ audioElement.addEventListener('timeupdate', () => {
 });
 
 audioElement.addEventListener('ended', () => {
-  if (currentTrackKey) {
-    localStorage.setItem(TRACKS[currentTrackKey].key, '0');
-  }
+  const finishedKey = currentTrackKey;
   showToast('Sannidhi Pooja Completed 🙏');
   returnToHome();
+  // Reset AFTER returnToHome(), which saves the current (end) position;
+  // otherwise the next tap would reopen the pooja paused at the very end.
+  if (finishedKey) {
+    localStorage.setItem(TRACKS[finishedKey].key, '0');
+  }
+  updateHomeCardBadges();
 });
 
 // Interactive Scrubber Drag/Click

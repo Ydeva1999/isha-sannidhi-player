@@ -1,4 +1,5 @@
-const CACHE_NAME = 'isha-sannidhi-v1';
+// Bump CACHE_NAME on every release so old caches are cleared on activate.
+const CACHE_NAME = 'isha-sannidhi-v1.0.3';
 const ASSETS = [
   './',
   './index.html',
@@ -24,17 +25,27 @@ self.addEventListener('activate', (e) => {
           if (k !== CACHE_NAME) return caches.delete(k);
         })
       );
-    })
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
-  // Let audio stream directly via Range requests
-  if (e.request.url.includes('/audio/')) {
+  const req = e.request;
+  // Let audio stream directly via Range requests; never cache version.json
+  if (req.method !== 'GET' || req.url.includes('/audio/') || req.url.includes('version.json')) {
     return;
   }
+  // Network-first: devices pick up every new commit to main as soon as they are
+  // online, and fall back to the cached copy when offline.
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok && new URL(req.url).origin === self.location.origin) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((res) => res || caches.match('./index.html')))
   );
 });
