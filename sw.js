@@ -1,5 +1,5 @@
 // Bump CACHE_NAME on every release so old caches are cleared on activate.
-const CACHE_NAME = 'isha-sannidhi-v1.0.3';
+const CACHE_NAME = 'isha-sannidhi-v1.0.4';
 const ASSETS = [
   './',
   './index.html',

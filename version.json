@@ -1,10 +1,11 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "minSupportedVersion": 1,
-  "releaseDate": "2026-10-12",
-  "title": "Isha Sannidhi Player v1.0.2",
-  "releaseNotes": "• Settings Dialog Visual Fix: Auto-scaled 90% screen width & responsive card container (fixes collapsed dialog on all phone screens & DPIs)\n• Top Status Bar Overhaul: Split into clean 2-tier layout so Bluetooth speaker name is never truncated (shows full device name)\n• Touch Target Optimization: Balanced equal-width action buttons for BT, DND, Bell Test, and Settings\n• Accessibility font scaling support across all screen sizes",
-  "apkUrl": "https://github.com/Ydeva1999/isha-sannidhi-player/releases/download/v1.0.2/IshaSannidhiPlayer.apk",
-  "apkSizeBytes": 120891296
+  "releaseDate": "2026-12-15",
+  "title": "Isha Sannidhi Player v1.0.3",
+  "releaseNotes": "• In-app update now works on Android 14 and newer\n• No update popups during a pooja (shown after you return home)\n• Downloaded updates are verified before installing\n• iPhone app now picks up updates automatically\n• A finished pooja now restarts from the beginning\n• Keep-alive reliability improvements",
+  "apkUrl": "https://github.com/Ydeva1999/isha-sannidhi-player/releases/download/v1.0.3/IshaSannidhiPlayer.apk",
+  "apkSizeBytes": 120891297,
+  "apkSha256": "e02e3921b32984307ac7dfbb0a80e037032925356b3711faf12473458f329036"
 }
